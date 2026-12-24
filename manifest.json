@@ -1,0 +1,25 @@
+{
+  "name": "시아의 위대한 항로 스터디",
+  "short_name": "시아학습",
+  "description": "초등 4~6학년 전 과목 원피스 개념 탐험 & 오프라인 학습앱",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E6F4FF",
+  "theme_color": "#E6F4FF",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
