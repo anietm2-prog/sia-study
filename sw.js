@@ -5,7 +5,7 @@
    - Firebase Auth / Firestore 요청은 절대 캐시하지 않고 실시간 네트워크 통신 유지
    ========================================================================== */
 
-const CACHE_VERSION = 'sia-study-pwa-20261224-143917';
+const CACHE_VERSION = 'sia-study-pwa-20261224-152239';
 const CORE_ASSETS = [
   './',
   './index.html',
