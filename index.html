@@ -3939,6 +3939,325 @@ body.in-duo-lesson .op-avatar img {
   margin: 0;
 }
 
+/* ==========================================================================
+   PC / 모바일(<=640px) 분리 표시 유틸리티 & 모바일 설정 시트
+   ========================================================================== */
+.mob-only,
+.mob-only-flex {
+  display: none !important;
+}
+
+.mob-settings-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 2600;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.mob-settings-card {
+  width: 100%;
+  max-width: 320px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 2.5px solid #1E293B;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.25);
+  overflow: hidden;
+}
+.mob-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: #F8FAFC;
+  border-bottom: 1.5px solid #E2E8F0;
+  font-size: 16px;
+  color: #0F172A;
+}
+.mob-settings-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mob-select {
+  width: 100%;
+  padding: 10px 36px 10px 13px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+  background-color: #FFFFFF;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  border: 2px solid #CBD5E1;
+  border-radius: 13px;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  box-shadow: 0 2px 0 #E2E8F0;
+}
+.mob-select:focus {
+  border-color: #0EA5E9;
+}
+
+/* ==========================================================================
+   핸드폰 전용 레이아웃 개편 (PC 화면은 100% 그대로 유지)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .pc-only {
+    display: none !important;
+  }
+  .mob-only {
+    display: inline !important;
+  }
+  .mob-only-flex {
+    display: inline-flex !important;
+  }
+  .mob-only.story-mob-select-wrap,
+  .mob-only.tr-mob-select-wrap {
+    display: block !important;
+  }
+
+  /* 1. 상단 HUD: 클라우드 / 일수 / 설정만 1줄 정렬, 나머지 숨김 */
+  .top-hud {
+    padding: 8px 12px !important;
+  }
+  .hud-inner {
+    gap: 8px !important;
+  }
+  .brand-profile {
+    gap: 8px !important;
+    min-width: 0;
+  }
+  .avatar-circle {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  .brand-text .student-name {
+    font-size: 14.5px !important;
+  }
+  .hud-pills {
+    gap: 6px !important;
+    flex-shrink: 0;
+  }
+  #hud-bounty-chip,
+  #hud-ticket-chip,
+  #hud-sound-toggle,
+  #hud-reset-btn {
+    display: none !important;
+  }
+  #hud-cloud-btn {
+    order: 1;
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .hud-pill.streak-pill {
+    order: 2;
+    padding: 5px 9px !important;
+    font-size: 12.5px !important;
+  }
+  #hud-settings-btn {
+    order: 3;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  /* 2 & 4. 출항하기(레슨): 달성그래프-제목 여백 축소 + 계속하기 버튼 한 화면 하단 고정 */
+  .duo-lesson-shell,
+  .duo-finish-screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .duo-top-bar {
+    padding: 10px 14px 4px !important;
+    gap: 10px !important;
+  }
+  .duo-lesson-content {
+    flex: 1 0 auto;
+    padding: 6px 16px 18px !important;
+  }
+  .duo-step-badge {
+    margin-bottom: 4px !important;
+  }
+  .duo-step-title {
+    font-size: 23px !important;
+    margin-bottom: 12px !important;
+  }
+  .duo-char-dialog {
+    margin-bottom: 14px !important;
+    gap: 10px !important;
+  }
+  .duo-bottom-bar {
+    position: sticky !important;
+    bottom: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    margin-top: auto;
+    width: 100%;
+    padding: 11px 16px calc(11px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .duo-bottom-inner {
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+  }
+  .duo-fb-left {
+    min-width: 0 !important;
+  }
+  .duo-action-btn {
+    min-width: 118px !important;
+    padding: 12px 18px !important;
+    font-size: 16px !important;
+  }
+
+  /* 5 & 6. Word 탭: 헤더 옆 '학습된' 버튼 + 4버튼 1줄 + Day 숨김 */
+  .vocab-card-shell {
+    padding: 16px 14px !important;
+  }
+  .vocab-head-row {
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+  .vocab-head-row h2 {
+    font-size: 16.5px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vocab-learned-btn {
+    padding: 7px 10px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vocab-tier-bar {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-bottom: 12px !important;
+  }
+  .vocab-tier-bar .btn-duo {
+    padding: 9px 4px !important;
+    font-size: 13px !important;
+    width: 100%;
+    white-space: nowrap;
+  }
+  .vocab-day-bar {
+    display: none !important;
+  }
+
+  /* 7 & 8. 영문 동화(Speak): 드롭다운 선택 + 4버튼 1줄 + 지문 100% & 하단 듣기/말하기 */
+  .story-btn-list {
+    display: none !important;
+  }
+  .story-mob-select-wrap {
+    margin-bottom: 10px;
+  }
+  .story-header-box {
+    padding: 12px 14px !important;
+    margin-bottom: 12px !important;
+  }
+  .story-ctrl-bar {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  .story-ctrl-bar .btn-duo {
+    padding: 8px 2px !important;
+    font-size: 12.5px !important;
+    width: 100%;
+    white-space: nowrap;
+  }
+  .story-row-card {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 12px 13px !important;
+  }
+  .story-sen-top {
+    display: contents !important;
+  }
+  .story-sen-text {
+    width: 100% !important;
+    order: 1;
+  }
+  .story-row-card .ko-pron-box {
+    order: 2;
+    margin-left: 0 !important;
+  }
+  .story-row-card > div[style*="background:#F8FAFC"] {
+    order: 3;
+    margin-left: 0 !important;
+  }
+  .story-row-card > div[id^="pron-box-"] {
+    order: 4;
+    margin-left: 0 !important;
+  }
+  .story-sen-actions {
+    order: 10;
+    display: flex !important;
+    justify-content: flex-end;
+    gap: 8px !important;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #E2E8F0;
+    width: 100%;
+  }
+  .story-sen-actions .story-icon-btn {
+    width: auto !important;
+    height: 34px !important;
+    padding: 0 12px !important;
+    gap: 5px;
+    border-radius: 10px !important;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .story-sen-actions .story-icon-btn.is-listen {
+    color: #0369A1;
+  }
+  .story-sen-actions .story-icon-btn.is-speak {
+    color: #047857;
+  }
+  .story-act-lbl {
+    line-height: 1;
+  }
+
+  /* 9, 10, 11, 12. 한영 번역: 배너 축소 + 본문 위로/모드탭 하단 + 카테고리 드롭다운 */
+  .tr-page-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .tr-page-wrap > .tr-banner {
+    order: 1;
+    padding: 11px 14px !important;
+    margin-bottom: 10px !important;
+  }
+  .tr-banner h1 {
+    font-size: 18px !important;
+    margin: 0 !important;
+  }
+  .tr-banner-desc {
+    display: none !important;
+  }
+  .tr-page-wrap > .tr-panel {
+    order: 2;
+  }
+  .tr-page-wrap > .tr-mode-tabs {
+    order: 99;
+    margin-top: 4px;
+    margin-bottom: 0;
+  }
+  .tr-cat-tabs {
+    display: none !important;
+  }
+  .tr-mob-select-wrap {
+    margin: 8px 0 10px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3978,9 +4297,32 @@ body.in-duo-lesson .op-avatar img {
         <button id="hud-reset-btn" class="sound-btn" title="학습 기록 초기화" aria-label="학습 기록 초기화">
           <svg class="comic-ico-sm" viewBox="0 0 32 32"><path d="M25 16a9 9 0 1 1-2.6-6.4" fill="none" stroke="#EF4444" stroke-width="2.8" stroke-linecap="round"/><polyline points="23,4.5 23.5,10.5 17.5,10" fill="none" stroke="#EF4444" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+        <button id="hud-settings-btn" class="sound-btn mob-only-flex" title="설정" aria-label="설정">
+          <svg class="comic-ico-sm" viewBox="0 0 32 32"><circle cx="16" cy="16" r="4.5" fill="#FDE047" stroke="#1E293B" stroke-width="2.3"/><path d="M16 4v3.2M16 24.8V28M4 16h3.2M24.8 16H28M7.5 7.5l2.3 2.3M22.2 22.2l2.3 2.3M24.5 7.5l-2.3 2.3M9.8 22.2l-2.3 2.3" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile Settings Sheet -->
+  <div id="mob-settings-backdrop" class="mob-settings-backdrop" style="display:none;">
+    <div class="mob-settings-card">
+      <div class="mob-settings-head">
+        <strong>⚙️ 설정</strong>
+        <button type="button" id="mob-settings-close" class="cloud-close-x" aria-label="닫기">✕</button>
+      </div>
+      <div class="mob-settings-body">
+        <button type="button" id="mob-set-sound" class="btn-duo btn-white" style="width:100%; justify-content:space-between;">
+          <span>🔊 효과음</span>
+          <span id="mob-set-sound-state" style="color:#0284C7; font-weight:900;">켜짐</span>
+        </button>
+        <button type="button" id="mob-set-reset" class="btn-duo btn-white" style="width:100%; justify-content:space-between; color:#DC2626; border-color:#FECACA;">
+          <span>🔄 학습 기록 초기화</span>
+          <span style="font-size:12px;">초기화</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Main App View -->
   <main id="main-view" class="app-container"></main>
@@ -10413,7 +10755,9 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
                   ${CREW ? CREW.renderAvatar(meta.crew, 66) : ''}
                   <div style="min-width:0; flex:1;">
                     <div class="crew-title-big" style="color:${crewInfo ? crewInfo.color : '#334155'};">${crewInfo ? crewInfo.name : ''}</div>
-                    <span class="ep-badge">${u.grade_semester.replace('학년 ', '-').replace('학기', '')} · ${u.unit_label || ''}</span>
+                    <span class="ep-badge">${s.subject_id === 'history'
+                      ? `<span class="pc-only">${u.grade_semester.replace('학년 ', '-').replace('학기', '')} · ${u.unit_label || ''}</span><span class="mob-only">초등 한국사 · ${u.unit_label || '1단원'}</span>`
+                      : `${u.grade_semester.replace('학년 ', '-').replace('학기', '')} · ${u.unit_label || ''}`}</span>
                   </div>
                 </div>
                 <div class="episode-title">${t.main}</div>
@@ -11091,9 +11435,9 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
     const highLv = secCat.levels.find(l => l.level_id === 'h1_voca') || secCat.levels[secCat.levels.length - 1];
 
     const tiers = [
-      { id: 'elem', label: '초등 필수 영단어', lv: { level_id: 'elem', level_name: '초등 필수 영단어', days: elemDays } },
-      { id: 'mid',  label: '중등 필수 영단어', lv: midLv },
-      { id: 'high', label: '고등 필수 영단어', lv: highLv }
+      { id: 'elem', label: '초등 필수 영단어', shortLabel: '초등', lv: { level_id: 'elem', level_name: '초등 필수 영단어', days: elemDays } },
+      { id: 'mid',  label: '중등 필수 영단어', shortLabel: '중등', lv: midLv },
+      { id: 'high', label: '고등 필수 영단어', shortLabel: '고등', lv: highLv }
     ];
 
     if (!vocabUI.tier || !tiers.some(t => t.id === vocabUI.tier)) vocabUI.tier = 'elem';
@@ -11103,20 +11447,20 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
     const helmSvg = `<svg viewBox="0 0 28 28" width="26" height="26" style="flex-shrink:0;" aria-hidden="true"><circle cx="14" cy="14" r="7.5" fill="none" stroke="#B45309" stroke-width="2.6"/><circle cx="14" cy="14" r="2.6" fill="#F59E0B" stroke="#78350F" stroke-width="1.5"/><g stroke="#92400E" stroke-width="2.3" stroke-linecap="round"><line x1="14" y1="2" x2="14" y2="11"/><line x1="14" y1="17" x2="14" y2="26"/><line x1="2" y1="14" x2="11" y2="14"/><line x1="17" y1="14" x2="26" y2="14"/><line x1="5.5" y1="5.5" x2="11.8" y2="11.8"/><line x1="16.2" y1="16.2" x2="22.5" y2="22.5"/><line x1="22.5" y1="5.5" x2="16.2" y2="11.8"/><line x1="11.8" y1="16.2" x2="5.5" y2="22.5"/></g></svg>`;
 
     root.innerHTML = `
-      <div class="white-card">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:9px; margin-bottom:16px; flex-wrap:wrap;">
-          <div style="display:flex; align-items:center; gap:9px;">
+      <div class="white-card vocab-card-shell">
+        <div class="vocab-head-row" style="display:flex; align-items:center; justify-content:space-between; gap:9px; margin-bottom:16px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:9px; min-width:0;">
             ${helmSvg}
             <h2 style="font-size:20px; font-weight:900; margin:0;">해적왕이 되려면 Word</h2>
           </div>
-          <button class="btn-duo ${vocabUI.mode === 'learned' ? 'btn-amber' : 'btn-white'}" data-vmode="learned" style="padding:8px 13px; font-size:13px;">📚 배운 단어 (${totalLearned})</button>
+          <button class="btn-duo vocab-learned-btn ${vocabUI.mode === 'learned' ? 'btn-amber' : 'btn-white'}" data-vmode="learned" style="padding:8px 13px; font-size:13px;"><span class="pc-only">📚 배운 단어 (${totalLearned})</span><span class="mob-only">학습된 (${totalLearned})</span></button>
         </div>
 
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+        <div class="vocab-tier-bar" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
           ${tiers.map(t => `
-            <button class="btn-duo ${vocabUI.mode === 'card' && vocabUI.tier === t.id ? 'btn-sky' : 'btn-white'}" data-vtier="${t.id}" style="padding:9px 14px; font-size:13.5px;">${t.label}</button>
+            <button class="btn-duo ${vocabUI.mode === 'card' && vocabUI.tier === t.id ? 'btn-sky' : 'btn-white'}" data-vtier="${t.id}" style="padding:9px 14px; font-size:13.5px;"><span class="pc-only">${t.label}</span><span class="mob-only">${t.shortLabel}</span></button>
           `).join('')}
-          <button class="btn-duo ${vocabUI.mode === 'quiz' ? 'btn-mint' : 'btn-white'}" data-vmode="quiz" style="padding:9px 14px; font-size:13.5px;">1초 퀴즈</button>
+          <button class="btn-duo ${vocabUI.mode === 'quiz' ? 'btn-mint' : 'btn-white'}" data-vmode="quiz" style="padding:9px 14px; font-size:13.5px;"><span class="pc-only">1초 퀴즈</span><span class="mob-only">1초퀴즈</span></button>
         </div>
 
         <div id="vocab-body"></div>
@@ -11260,7 +11604,7 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
     };
 
     vb.innerHTML = `
-      <div style="display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px;">
+      <div class="vocab-day-bar" style="display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px;">
         ${activeDayIndices.map(({ d, i }) => {
           const c = d.items.filter(x => state.vocabMemorized[x.id]).length;
           return `<button class="btn-duo ${i === vocabUI.dayIdx ? 'btn-sky' : 'btn-white'}" data-vday="${i}" style="padding:7px 13px; font-size:12.5px; white-space:nowrap;">${cleanDayLabel(d, i)} (${c}/${d.items.length})</button>`;
@@ -11455,7 +11799,7 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
           <h2 style="font-size:20px; font-weight:900; margin:0;">해적왕이 되려면 Speak</h2>
         </div>
 
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <div class="story-btn-list" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
           ${stories.map((s, i) => `
             <button class="btn-duo ${i === storyUI.idx ? 'btn-violet' : 'btn-white'}" data-st="${i}" style="padding:8px 14px; font-size:13px;">
               ${s.level_badge} · ${s.title_ko.split('(')[0]}
@@ -11463,18 +11807,24 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
           `).join('')}
         </div>
 
-        <div style="background:#F8FAFC; border:2px solid #E2E8F0; border-radius:18px; padding:16px 18px; margin-bottom:14px;">
+        <div class="mob-only story-mob-select-wrap">
+          <select id="st-mob-select" class="mob-select" aria-label="영문 동화 선택">
+            ${stories.map((s, i) => `<option value="${i}" ${i === storyUI.idx ? 'selected' : ''}>${s.level_badge} · ${s.title_ko.split('(')[0].trim()}</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="story-header-box" style="background:#F8FAFC; border:2px solid #E2E8F0; border-radius:18px; padding:16px 18px; margin-bottom:14px;">
           <div style="font-size:20px; font-weight:900; color:#0F172A;">${st.title_en}</div>
           <div style="font-size:14px; color:#64748B; margin-bottom:12px;">${st.title_ko} · ${st.sentences.length}문장</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div class="story-ctrl-bar" style="display:flex; gap:8px; flex-wrap:wrap;">
             <button id="st-playall" class="btn-duo ${storyUI.playingAll ? 'btn-coral' : 'btn-sky'}" style="padding:8px 15px; font-size:13.5px;">
-              ${storyUI.playingAll ? '정지' : '원어민듣기'}
+              <span class="pc-only">${storyUI.playingAll ? '정지' : '원어민듣기'}</span><span class="mob-only">${storyUI.playingAll ? '정지' : '원어민'}</span>
             </button>
             <button id="st-speed" class="btn-duo btn-white" style="padding:8px 14px; font-size:13.5px;">
-              속도 ${storyUI.rate < 0.85 ? '0.75x' : '1.0x'}
+              <span class="pc-only">속도 ${storyUI.rate < 0.85 ? '0.75x' : '1.0x'}</span><span class="mob-only">속도${storyUI.rate < 0.85 ? '0.75' : '1.0'}</span>
             </button>
             <button id="st-allpron" class="btn-duo ${storyUI.allPron ? 'btn-amber' : 'btn-white'}" style="padding:8px 14px; font-size:13.5px;">
-              한글독음
+              <span class="pc-only">한글독음</span><span class="mob-only">한글</span>
             </button>
             <button id="st-allko" class="btn-duo ${storyUI.allKo ? 'btn-mint' : 'btn-white'}" style="padding:8px 14px; font-size:13.5px;">
               번역
@@ -11493,8 +11843,8 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
             const txt = sen.chunked_en || sen.en;
             return `
               <div class="story-row-card ${storyUI.activeSen === sIdx ? 'active-reading' : ''}" data-scard="${sIdx}">
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-                  <div style="display:flex; align-items:flex-start; gap:5px; flex:1; min-width:0;">
+                <div class="story-sen-top" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                  <div class="story-sen-text" style="display:flex; align-items:flex-start; gap:5px; flex:1; min-width:0;">
                     <span style="font-size:12px; font-weight:800; color:#94A3B8; min-width:16px; padding-top:4px; flex-shrink:0;">${sen.idx}</span>
                     <div style="flex:1; line-height:1.75; min-width:0;">
                       ${txt.split(/\s+/).map(tk => {
@@ -11509,9 +11859,9 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
                       }).join(' ')}
                     </div>
                   </div>
-                  <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                    <button class="story-icon-btn is-listen st-listen" data-i="${sIdx}" title="듣기" aria-label="듣기">${listenIconSvg}</button>
-                    <button class="story-icon-btn is-speak st-shadow" data-i="${sIdx}" title="따라 읽기" aria-label="따라 읽기">${speakIconSvg}</button>
+                  <div class="story-sen-actions" style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                    <button class="story-icon-btn is-listen st-listen" data-i="${sIdx}" title="듣기" aria-label="듣기">${listenIconSvg}<span class="mob-only story-act-lbl">듣기</span></button>
+                    <button class="story-icon-btn is-speak st-shadow" data-i="${sIdx}" title="따라 읽기" aria-label="따라 읽기">${speakIconSvg}<span class="mob-only story-act-lbl">말하기</span></button>
                   </div>
                 </div>
                 ${pronOn && sen.ko_pron ? `<div class="ko-pron-box" style="margin-left:21px;">${sen.ko_pron}</div>` : ''}
@@ -11538,6 +11888,11 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       storyUI.playingAll = false; storyUI.idx = parseInt(b.dataset.st, 10); renderStories(root);
     }));
+    const mobStSel = root.querySelector('#st-mob-select');
+    if (mobStSel) mobStSel.addEventListener('change', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      storyUI.playingAll = false; storyUI.idx = parseInt(mobStSel.value, 10); renderStories(root);
+    });
     root.querySelector('#st-speed').addEventListener('click', () => { storyUI.rate = storyUI.rate < 0.85 ? 0.95 : 0.75; renderStories(root); });
     root.querySelector('#st-allpron').addEventListener('click', () => { storyUI.allPron = !storyUI.allPron; renderStories(root); });
     root.querySelector('#st-allko').addEventListener('click', () => { storyUI.allKo = !storyUI.allKo; renderStories(root); });
@@ -12053,10 +12408,11 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
       const builtEn = curTpl.en_tpl.replace('{en}', curSlot.en);
 
       root.innerHTML = `
-        <div class="welcome-banner" style="background:linear-gradient(135deg,#FEF3C7 0%,#EFF6FF 100%); border-color:#FDE68A;">
+        <div class="tr-page-wrap">
+        <div class="welcome-banner tr-banner" style="background:linear-gradient(135deg,#FEF3C7 0%,#EFF6FF 100%); border-color:#FDE68A;">
           <div>
             <h1 style="display:flex; align-items:center; gap:9px; margin:0 0 4px;">${helmSvg}<span>만능 문장 조립 툴 (오프라인 100%)</span></h1>
-            <p style="margin:0;">① 만능 문장 틀을 고르고 ② 단어만 톡 누르면 여행·크루즈·일상 영어가 즉시 완성돼요!</p>
+            <p class="tr-banner-desc" style="margin:0;">① 만능 문장 틀을 고르고 ② 단어만 톡 누르면 여행·크루즈·일상 영어가 즉시 완성돼요!</p>
           </div>
         </div>
 
@@ -12095,6 +12451,7 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
               ${trUI.magicPronRes ? `<div style="margin-top:10px; padding:9px 12px; border-radius:10px; background:${trUI.magicPronRes.score >= 70 ? '#ECFDF5' : '#FFF7ED'}; color:${trUI.magicPronRes.score >= 70 ? '#047857' : '#C2410C'}; font-weight:800; font-size:13.5px;">발음 점수: ${trUI.magicPronRes.score}점! (인식된 말: "${trUI.magicPronRes.transcript || ''}")</div>` : ''}
             </div>
           </div>
+        </div>
         </div>
       `;
 
@@ -12147,10 +12504,11 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
     }
 
     root.innerHTML = `
-      <div class="welcome-banner" style="background:linear-gradient(135deg,#ECFDF5 0%,#EFF6FF 100%); border-color:#A7F3D0;">
+      <div class="tr-page-wrap">
+      <div class="welcome-banner tr-banner" style="background:linear-gradient(135deg,#ECFDF5 0%,#EFF6FF 100%); border-color:#A7F3D0;">
         <div>
           <h1 style="display:flex; align-items:center; gap:9px; margin:0 0 4px;">${helmSvg}<span>해적왕이 되려면 Translate</span></h1>
-          <p style="margin:0;">하고 싶은 말을 한글로 치면 바로 영어로 번역하고, 원어민 발음으로 듣고 따라 말할 수 있어요!</p>
+          <p class="tr-banner-desc" style="margin:0;">하고 싶은 말을 한글로 치면 바로 영어로 번역하고, 원어민 발음으로 듣고 따라 말할 수 있어요!</p>
         </div>
       </div>
 
@@ -12201,15 +12559,21 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
       </div>
 
       <div class="tr-panel">
-        <div style="font-size:14.5px; font-weight:900; color:#1E293B;">오프라인 필수 회화 바로 쓰기 (크루즈 · 해외여행 · 식당 · 영화·관용 · 일상)</div>
+        <div style="font-size:14.5px; font-weight:900; color:#1E293B;">오프라인 필수 회화 바로 쓰기 <span class="pc-only">(크루즈 · 해외여행 · 식당 · 영화·관용 · 일상)</span></div>
         ${isKo2En && qCats.length ? `
           <div class="tr-cat-tabs">
             ${qCats.map(c => `<button class="tr-cat-btn ${c.id === (activeCatObj && activeCatObj.id) ? 'active' : ''}" data-cat="${c.id}">${c.label}</button>`).join('')}
+          </div>
+          <div class="mob-only tr-mob-select-wrap">
+            <select id="tr-cat-select" class="mob-select" aria-label="필수 회화 카테고리 선택">
+              ${qCats.map(c => `<option value="${c.id}" ${c.id === (activeCatObj && activeCatObj.id) ? 'selected' : ''}>${c.label}</option>`).join('')}
+            </select>
           </div>
         ` : ''}
         <div class="tr-chips-wrap">
           ${quickPhrases.map(p => `<button class="tr-chip" data-q="${p.replace(/"/g, '&quot;')}">${p}</button>`).join('')}
         </div>
+      </div>
       </div>
     `;
 
@@ -12290,6 +12654,13 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
       if (FX) FX.playTap();
       renderTranslator(root);
     }));
+
+    const trCatSel = root.querySelector('#tr-cat-select');
+    if (trCatSel) trCatSel.addEventListener('change', () => {
+      trUI.quickCat = trCatSel.value;
+      if (FX) FX.playTap();
+      renderTranslator(root);
+    });
 
     root.querySelectorAll('.tr-chip').forEach(btn => btn.addEventListener('click', () => {
       runTranslate(root, btn.dataset.q);
@@ -12643,6 +13014,42 @@ window.SIA_WORLD_MAP_BG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
     }
     const rb = document.getElementById('hud-reset-btn');
     if (rb) rb.addEventListener('click', resetAllProgress);
+
+    // 모바일 상단 설정 시트
+    const setBtn = document.getElementById('hud-settings-btn');
+    const setBg = document.getElementById('mob-settings-backdrop');
+    const setClose = document.getElementById('mob-settings-close');
+    const setSound = document.getElementById('mob-set-sound');
+    const setSoundState = document.getElementById('mob-set-sound-state');
+    const setReset = document.getElementById('mob-set-reset');
+    const syncSoundLabel = () => {
+      if (setSoundState && FX) {
+        setSoundState.textContent = FX.soundEnabled ? '켜짐' : '꺼짐';
+        setSoundState.style.color = FX.soundEnabled ? '#0284C7' : '#94A3B8';
+      }
+    };
+    if (setBtn && setBg) {
+      setBtn.addEventListener('click', () => {
+        syncSoundLabel();
+        setBg.style.display = 'flex';
+      });
+      if (setClose) setClose.addEventListener('click', () => { setBg.style.display = 'none'; });
+      setBg.addEventListener('click', (e) => { if (e.target === setBg) setBg.style.display = 'none'; });
+    }
+    if (setSound && FX) {
+      setSound.addEventListener('click', () => {
+        FX.soundEnabled = !FX.soundEnabled;
+        if (sb) sb.style.opacity = FX.soundEnabled ? '1' : '0.45';
+        syncSoundLabel();
+      });
+    }
+    if (setReset) {
+      setReset.addEventListener('click', () => {
+        if (setBg) setBg.style.display = 'none';
+        resetAllProgress();
+      });
+    }
+
     if (window.SIA_CLOUD && window.SIA_CLOUD.init) window.SIA_CLOUD.init();
   });
 })();
